@@ -702,6 +702,22 @@ export default class ChanceObsidianPlugin extends Plugin {
       },
     });
 
+    this.addCommand({
+      id: 'chance-latitude',
+      name: 'chance.latitude',
+      editorCheckCallback: (checking: boolean, editor: Editor) => {
+        if (!this.isCommandEnabled('chance-latitude')) {
+          return false;
+        }
+
+        if (!checking) {
+          editor.replaceSelection(String(chance.latitude()));
+        }
+
+        return true;
+      },
+    });
+
     this.addSettingTab(new ChanceObsidianSettingTab(this.app, this));
   }
 
