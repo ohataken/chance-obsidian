@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "description": "a set of Obsidian commands for the Chance.js API",
   "type": "module",
-  "scripts": {},
+  "scripts": {
+    "lint": "eslint ."
+  },
   "license": "MIT",
   "devDependencies": {
     "@eslint/js": "^10.0.1",
