@@ -846,6 +846,22 @@ export default class ChanceObsidianPlugin extends Plugin {
       },
     });
 
+    this.addCommand({
+      id: 'chance-hour',
+      name: 'chance.hour',
+      editorCheckCallback: (checking: boolean, editor: Editor) => {
+        if (!this.isCommandEnabled('chance-hour')) {
+          return false;
+        }
+
+        if (!checking) {
+          editor.replaceSelection(String(chance.hour()));
+        }
+
+        return true;
+      },
+    });
+
     this.addSettingTab(new ChanceObsidianSettingTab(this.app, this));
   }
 
