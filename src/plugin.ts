@@ -910,6 +910,22 @@ export default class ChanceObsidianPlugin extends Plugin {
       },
     });
 
+    this.addCommand({
+      id: 'chance-timestamp',
+      name: 'chance.timestamp',
+      editorCheckCallback: (checking: boolean, editor: Editor) => {
+        if (!this.isCommandEnabled('chance-timestamp')) {
+          return false;
+        }
+
+        if (!checking) {
+          editor.replaceSelection(String(chance.timestamp()));
+        }
+
+        return true;
+      },
+    });
+
     this.addSettingTab(new ChanceObsidianSettingTab(this.app, this));
   }
 
