@@ -620,5 +620,16 @@ export class ChanceObsidianSettingTab extends PluginSettingTab {
             await this.plugin.saveSettings();
           }),
       );
+
+    new Setting(containerEl)
+      .setName('chance.minute')
+      .addToggle((toggle) =>
+        toggle
+          .setValue(this.plugin.isCommandEnabled('chance-minute'))
+          .onChange(async (value) => {
+            this.plugin.settings.enabledCommands['chance-minute'] = value;
+            await this.plugin.saveSettings();
+          }),
+      );
   }
 }
