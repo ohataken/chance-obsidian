@@ -374,5 +374,16 @@ export class ChanceObsidianSettingTab extends PluginSettingTab {
             await this.plugin.saveSettings();
           }),
       );
+
+    new Setting(containerEl)
+      .setName('chance.mac_address')
+      .addToggle((toggle) =>
+        toggle
+          .setValue(this.plugin.isCommandEnabled('chance-mac-address'))
+          .onChange(async (value) => {
+            this.plugin.settings.enabledCommands['chance-mac-address'] = value;
+            await this.plugin.saveSettings();
+          }),
+      );
   }
 }

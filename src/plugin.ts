@@ -510,6 +510,22 @@ export default class ChanceObsidianPlugin extends Plugin {
       },
     });
 
+    this.addCommand({
+      id: 'chance-mac-address',
+      name: 'chance.mac_address',
+      editorCheckCallback: (checking: boolean, editor: Editor) => {
+        if (!this.isCommandEnabled('chance-mac-address')) {
+          return false;
+        }
+
+        if (!checking) {
+          editor.replaceSelection(chance.mac_address());
+        }
+
+        return true;
+      },
+    });
+
     this.addSettingTab(new ChanceObsidianSettingTab(this.app, this));
   }
 
