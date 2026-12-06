@@ -366,6 +366,22 @@ export default class ChanceObsidianPlugin extends Plugin {
       },
     });
 
+    this.addCommand({
+      id: 'chance-apple-token',
+      name: 'chance.apple_token',
+      editorCheckCallback: (checking: boolean, editor: Editor) => {
+        if (!this.isCommandEnabled('chance-apple-token')) {
+          return false;
+        }
+
+        if (!checking) {
+          editor.replaceSelection(chance.apple_token());
+        }
+
+        return true;
+      },
+    });
+
     this.addSettingTab(new ChanceObsidianSettingTab(this.app, this));
   }
 
