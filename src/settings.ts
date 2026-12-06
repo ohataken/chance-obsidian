@@ -407,5 +407,16 @@ export class ChanceObsidianSettingTab extends PluginSettingTab {
             await this.plugin.saveSettings();
           }),
       );
+
+    new Setting(containerEl)
+      .setName('chance.twitter')
+      .addToggle((toggle) =>
+        toggle
+          .setValue(this.plugin.isCommandEnabled('chance-twitter'))
+          .onChange(async (value) => {
+            this.plugin.settings.enabledCommands['chance-twitter'] = value;
+            await this.plugin.saveSettings();
+          }),
+      );
   }
 }

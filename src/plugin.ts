@@ -558,6 +558,22 @@ export default class ChanceObsidianPlugin extends Plugin {
       },
     });
 
+    this.addCommand({
+      id: 'chance-twitter',
+      name: 'chance.twitter',
+      editorCheckCallback: (checking: boolean, editor: Editor) => {
+        if (!this.isCommandEnabled('chance-twitter')) {
+          return false;
+        }
+
+        if (!checking) {
+          editor.replaceSelection(chance.twitter());
+        }
+
+        return true;
+      },
+    });
+
     this.addSettingTab(new ChanceObsidianSettingTab(this.app, this));
   }
 
