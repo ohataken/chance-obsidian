@@ -225,5 +225,16 @@ export class ChanceObsidianSettingTab extends PluginSettingTab {
             await this.plugin.saveSettings();
           }),
       );
+
+    new Setting(containerEl)
+      .setName('chance.ssn')
+      .addToggle((toggle) =>
+        toggle
+          .setValue(this.plugin.isCommandEnabled('chance-ssn'))
+          .onChange(async (value) => {
+            this.plugin.settings.enabledCommands['chance-ssn'] = value;
+            await this.plugin.saveSettings();
+          }),
+      );
   }
 }

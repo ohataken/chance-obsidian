@@ -302,6 +302,22 @@ export default class ChanceObsidianPlugin extends Plugin {
       },
     });
 
+    this.addCommand({
+      id: 'chance-ssn',
+      name: 'chance.ssn',
+      editorCheckCallback: (checking: boolean, editor: Editor) => {
+        if (!this.isCommandEnabled('chance-ssn')) {
+          return false;
+        }
+
+        if (!checking) {
+          editor.replaceSelection(chance.ssn());
+        }
+
+        return true;
+      },
+    });
+
     this.addSettingTab(new ChanceObsidianSettingTab(this.app, this));
   }
 
