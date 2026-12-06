@@ -926,6 +926,22 @@ export default class ChanceObsidianPlugin extends Plugin {
       },
     });
 
+    this.addCommand({
+      id: 'chance-timezone',
+      name: 'chance.timezone',
+      editorCheckCallback: (checking: boolean, editor: Editor) => {
+        if (!this.isCommandEnabled('chance-timezone')) {
+          return false;
+        }
+
+        if (!checking) {
+          editor.replaceSelection(chance.timezone().name);
+        }
+
+        return true;
+      },
+    });
+
     this.addSettingTab(new ChanceObsidianSettingTab(this.app, this));
   }
 
