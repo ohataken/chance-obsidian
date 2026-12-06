@@ -297,5 +297,16 @@ export class ChanceObsidianSettingTab extends PluginSettingTab {
             await this.plugin.saveSettings();
           }),
       );
+
+    new Setting(containerEl)
+      .setName('chance.color')
+      .addToggle((toggle) =>
+        toggle
+          .setValue(this.plugin.isCommandEnabled('chance-color'))
+          .onChange(async (value) => {
+            this.plugin.settings.enabledCommands['chance-color'] = value;
+            await this.plugin.saveSettings();
+          }),
+      );
   }
 }
