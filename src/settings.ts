@@ -721,5 +721,16 @@ export class ChanceObsidianSettingTab extends PluginSettingTab {
             await this.plugin.saveSettings();
           }),
       );
+
+    new Setting(containerEl)
+      .setName('chance.currency')
+      .addToggle((toggle) =>
+        toggle
+          .setValue(this.plugin.isCommandEnabled('chance-currency'))
+          .onChange(async (value) => {
+            this.plugin.settings.enabledCommands['chance-currency'] = value;
+            await this.plugin.saveSettings();
+          }),
+      );
   }
 }
