@@ -942,6 +942,22 @@ export default class ChanceObsidianPlugin extends Plugin {
       },
     });
 
+    this.addCommand({
+      id: 'chance-weekday',
+      name: 'chance.weekday',
+      editorCheckCallback: (checking: boolean, editor: Editor) => {
+        if (!this.isCommandEnabled('chance-weekday')) {
+          return false;
+        }
+
+        if (!checking) {
+          editor.replaceSelection(chance.weekday({ weekday_only: false }));
+        }
+
+        return true;
+      },
+    });
+
     this.addSettingTab(new ChanceObsidianSettingTab(this.app, this));
   }
 
