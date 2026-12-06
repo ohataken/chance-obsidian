@@ -363,5 +363,16 @@ export class ChanceObsidianSettingTab extends PluginSettingTab {
             await this.plugin.saveSettings();
           }),
       );
+
+    new Setting(containerEl)
+      .setName('chance.ipv6')
+      .addToggle((toggle) =>
+        toggle
+          .setValue(this.plugin.isCommandEnabled('chance-ipv6'))
+          .onChange(async (value) => {
+            this.plugin.settings.enabledCommands['chance-ipv6'] = value;
+            await this.plugin.saveSettings();
+          }),
+      );
   }
 }

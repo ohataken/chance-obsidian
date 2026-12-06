@@ -494,6 +494,22 @@ export default class ChanceObsidianPlugin extends Plugin {
       },
     });
 
+    this.addCommand({
+      id: 'chance-ipv6',
+      name: 'chance.ipv6',
+      editorCheckCallback: (checking: boolean, editor: Editor) => {
+        if (!this.isCommandEnabled('chance-ipv6')) {
+          return false;
+        }
+
+        if (!checking) {
+          editor.replaceSelection(chance.ipv6());
+        }
+
+        return true;
+      },
+    });
+
     this.addSettingTab(new ChanceObsidianSettingTab(this.app, this));
   }
 
