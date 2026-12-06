@@ -286,6 +286,22 @@ export default class ChanceObsidianPlugin extends Plugin {
       },
     });
 
+    this.addCommand({
+      id: 'chance-prefix',
+      name: 'chance.prefix',
+      editorCheckCallback: (checking: boolean, editor: Editor) => {
+        if (!this.isCommandEnabled('chance-prefix')) {
+          return false;
+        }
+
+        if (!checking) {
+          editor.replaceSelection(chance.prefix());
+        }
+
+        return true;
+      },
+    });
+
     this.addSettingTab(new ChanceObsidianSettingTab(this.app, this));
   }
 
