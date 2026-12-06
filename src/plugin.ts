@@ -46,6 +46,22 @@ export default class ChanceObsidianPlugin extends Plugin {
       },
     });
 
+    this.addCommand({
+      id: 'chance-floating',
+      name: 'chance.floating',
+      editorCheckCallback: (checking: boolean, editor: Editor) => {
+        if (!this.isCommandEnabled('chance-floating')) {
+          return false;
+        }
+
+        if (!checking) {
+          editor.replaceSelection(String(chance.floating()));
+        }
+
+        return true;
+      },
+    });
+
     this.addSettingTab(new ChanceObsidianSettingTab(this.app, this));
   }
 

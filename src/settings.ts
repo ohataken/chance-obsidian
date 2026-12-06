@@ -45,5 +45,16 @@ export class ChanceObsidianSettingTab extends PluginSettingTab {
             await this.plugin.saveSettings();
           }),
       );
+
+    new Setting(containerEl)
+      .setName('chance.floating')
+      .addToggle((toggle) =>
+        toggle
+          .setValue(this.plugin.isCommandEnabled('chance-floating'))
+          .onChange(async (value) => {
+            this.plugin.settings.enabledCommands['chance-floating'] = value;
+            await this.plugin.saveSettings();
+          }),
+      );
   }
 }
