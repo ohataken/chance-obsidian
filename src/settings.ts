@@ -789,5 +789,16 @@ export class ChanceObsidianSettingTab extends PluginSettingTab {
       );
 
     new Setting(containerEl).setName('miscellaneous').setHeading();
+
+    new Setting(containerEl)
+      .setName('chance.coin')
+      .addToggle((toggle) =>
+        toggle
+          .setValue(this.plugin.isCommandEnabled('chance-coin'))
+          .onChange(async (value) => {
+            this.plugin.settings.enabledCommands['chance-coin'] = value;
+            await this.plugin.saveSettings();
+          }),
+      );
   }
 }
