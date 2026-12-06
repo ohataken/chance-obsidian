@@ -750,6 +750,22 @@ export default class ChanceObsidianPlugin extends Plugin {
       },
     });
 
+    this.addCommand({
+      id: 'chance-postcode',
+      name: 'chance.postcode',
+      editorCheckCallback: (checking: boolean, editor: Editor) => {
+        if (!this.isCommandEnabled('chance-postcode')) {
+          return false;
+        }
+
+        if (!checking) {
+          editor.replaceSelection(chance.postcode());
+        }
+
+        return true;
+      },
+    });
+
     this.addSettingTab(new ChanceObsidianSettingTab(this.app, this));
   }
 

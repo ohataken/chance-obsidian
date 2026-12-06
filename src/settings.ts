@@ -541,5 +541,16 @@ export class ChanceObsidianSettingTab extends PluginSettingTab {
             await this.plugin.saveSettings();
           }),
       );
+
+    new Setting(containerEl)
+      .setName('chance.postcode')
+      .addToggle((toggle) =>
+        toggle
+          .setValue(this.plugin.isCommandEnabled('chance-postcode'))
+          .onChange(async (value) => {
+            this.plugin.settings.enabledCommands['chance-postcode'] = value;
+            await this.plugin.saveSettings();
+          }),
+      );
   }
 }
