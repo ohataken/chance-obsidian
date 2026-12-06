@@ -14,5 +14,8 @@
     "obsidian": "latest",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.74.0"
+  },
+  "dependencies": {
+    "chance": "^1.1.13"
   }
 }
