@@ -1,10 +1,13 @@
 import { App, PluginSettingTab } from 'obsidian';
 import type ChanceObsidianPlugin from './plugin';
 
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type
-export interface ChanceObsidianSettings {}
+export interface ChanceObsidianSettings {
+  enabledCommands: Record<string, boolean>;
+}
 
-export const DEFAULT_SETTINGS: ChanceObsidianSettings = {};
+export const DEFAULT_SETTINGS: ChanceObsidianSettings = {
+  enabledCommands: {},
+};
 
 export class ChanceObsidianSettingTab extends PluginSettingTab {
   plugin: ChanceObsidianPlugin;
