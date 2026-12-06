@@ -1086,6 +1086,22 @@ export default class ChanceObsidianPlugin extends Plugin {
       },
     });
 
+    this.addCommand({
+      id: 'chance-exp-year',
+      name: 'chance.exp_year',
+      editorCheckCallback: (checking: boolean, editor: Editor) => {
+        if (!this.isCommandEnabled('chance-exp-year')) {
+          return false;
+        }
+
+        if (!checking) {
+          editor.replaceSelection(chance.exp_year());
+        }
+
+        return true;
+      },
+    });
+
     this.addSettingTab(new ChanceObsidianSettingTab(this.app, this));
   }
 
