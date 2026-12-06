@@ -236,5 +236,16 @@ export class ChanceObsidianSettingTab extends PluginSettingTab {
             await this.plugin.saveSettings();
           }),
       );
+
+    new Setting(containerEl)
+      .setName('chance.suffix')
+      .addToggle((toggle) =>
+        toggle
+          .setValue(this.plugin.isCommandEnabled('chance-suffix'))
+          .onChange(async (value) => {
+            this.plugin.settings.enabledCommands['chance-suffix'] = value;
+            await this.plugin.saveSettings();
+          }),
+      );
   }
 }
