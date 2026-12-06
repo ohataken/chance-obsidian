@@ -1118,6 +1118,22 @@ export default class ChanceObsidianPlugin extends Plugin {
       },
     });
 
+    this.addCommand({
+      id: 'chance-d6',
+      name: 'chance.d6',
+      editorCheckCallback: (checking: boolean, editor: Editor) => {
+        if (!this.isCommandEnabled('chance-d6')) {
+          return false;
+        }
+
+        if (!checking) {
+          editor.replaceSelection(String(chance.d6()));
+        }
+
+        return true;
+      },
+    });
+
     this.addSettingTab(new ChanceObsidianSettingTab(this.app, this));
   }
 

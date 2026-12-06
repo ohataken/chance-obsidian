@@ -800,5 +800,16 @@ export class ChanceObsidianSettingTab extends PluginSettingTab {
             await this.plugin.saveSettings();
           }),
       );
+
+    new Setting(containerEl)
+      .setName('chance.d6')
+      .addToggle((toggle) =>
+        toggle
+          .setValue(this.plugin.isCommandEnabled('chance-d6'))
+          .onChange(async (value) => {
+            this.plugin.settings.enabledCommands['chance-d6'] = value;
+            await this.plugin.saveSettings();
+          }),
+      );
   }
 }
