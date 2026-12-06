@@ -526,6 +526,22 @@ export default class ChanceObsidianPlugin extends Plugin {
       },
     });
 
+    this.addCommand({
+      id: 'chance-profession',
+      name: 'chance.profession',
+      editorCheckCallback: (checking: boolean, editor: Editor) => {
+        if (!this.isCommandEnabled('chance-profession')) {
+          return false;
+        }
+
+        if (!checking) {
+          editor.replaceSelection(chance.profession());
+        }
+
+        return true;
+      },
+    });
+
     this.addSettingTab(new ChanceObsidianSettingTab(this.app, this));
   }
 
