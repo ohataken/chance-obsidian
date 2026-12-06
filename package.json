@@ -4,6 +4,7 @@
   "description": "a set of Obsidian commands for the Chance.js API",
   "type": "module",
   "scripts": {
+    "build": "node esbuild.config.mjs",
     "lint": "eslint .",
     "typecheck": "tsc -noEmit -skipLibCheck"
   },
