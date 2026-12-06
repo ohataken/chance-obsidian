@@ -192,5 +192,16 @@ export class ChanceObsidianSettingTab extends PluginSettingTab {
             await this.plugin.saveSettings();
           }),
       );
+
+    new Setting(containerEl)
+      .setName('chance.last')
+      .addToggle((toggle) =>
+        toggle
+          .setValue(this.plugin.isCommandEnabled('chance-last'))
+          .onChange(async (value) => {
+            this.plugin.settings.enabledCommands['chance-last'] = value;
+            await this.plugin.saveSettings();
+          }),
+      );
   }
 }
