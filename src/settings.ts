@@ -475,5 +475,16 @@ export class ChanceObsidianSettingTab extends PluginSettingTab {
             await this.plugin.saveSettings();
           }),
       );
+
+    new Setting(containerEl)
+      .setName('chance.coordinates')
+      .addToggle((toggle) =>
+        toggle
+          .setValue(this.plugin.isCommandEnabled('chance-coordinates'))
+          .onChange(async (value) => {
+            this.plugin.settings.enabledCommands['chance-coordinates'] = value;
+            await this.plugin.saveSettings();
+          }),
+      );
   }
 }
