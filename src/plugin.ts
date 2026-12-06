@@ -382,6 +382,22 @@ export default class ChanceObsidianPlugin extends Plugin {
       },
     });
 
+    this.addCommand({
+      id: 'chance-avatar',
+      name: 'chance.avatar',
+      editorCheckCallback: (checking: boolean, editor: Editor) => {
+        if (!this.isCommandEnabled('chance-avatar')) {
+          return false;
+        }
+
+        if (!checking) {
+          editor.replaceSelection(chance.avatar());
+        }
+
+        return true;
+      },
+    });
+
     this.addSettingTab(new ChanceObsidianSettingTab(this.app, this));
   }
 

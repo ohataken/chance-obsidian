@@ -286,5 +286,16 @@ export class ChanceObsidianSettingTab extends PluginSettingTab {
       );
 
     new Setting(containerEl).setName('web').setHeading();
+
+    new Setting(containerEl)
+      .setName('chance.avatar')
+      .addToggle((toggle) =>
+        toggle
+          .setValue(this.plugin.isCommandEnabled('chance-avatar'))
+          .onChange(async (value) => {
+            this.plugin.settings.enabledCommands['chance-avatar'] = value;
+            await this.plugin.saveSettings();
+          }),
+      );
   }
 }
