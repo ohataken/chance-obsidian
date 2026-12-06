@@ -442,5 +442,16 @@ export class ChanceObsidianSettingTab extends PluginSettingTab {
             await this.plugin.saveSettings();
           }),
       );
+
+    new Setting(containerEl)
+      .setName('chance.altitude')
+      .addToggle((toggle) =>
+        toggle
+          .setValue(this.plugin.isCommandEnabled('chance-altitude'))
+          .onChange(async (value) => {
+            this.plugin.settings.enabledCommands['chance-altitude'] = value;
+            await this.plugin.saveSettings();
+          }),
+      );
   }
 }
