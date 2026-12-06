@@ -686,6 +686,22 @@ export default class ChanceObsidianPlugin extends Plugin {
       },
     });
 
+    this.addCommand({
+      id: 'chance-geohash',
+      name: 'chance.geohash',
+      editorCheckCallback: (checking: boolean, editor: Editor) => {
+        if (!this.isCommandEnabled('chance-geohash')) {
+          return false;
+        }
+
+        if (!checking) {
+          editor.replaceSelection(chance.geohash());
+        }
+
+        return true;
+      },
+    });
+
     this.addSettingTab(new ChanceObsidianSettingTab(this.app, this));
   }
 

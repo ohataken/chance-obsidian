@@ -497,5 +497,16 @@ export class ChanceObsidianSettingTab extends PluginSettingTab {
             await this.plugin.saveSettings();
           }),
       );
+
+    new Setting(containerEl)
+      .setName('chance.geohash')
+      .addToggle((toggle) =>
+        toggle
+          .setValue(this.plugin.isCommandEnabled('chance-geohash'))
+          .onChange(async (value) => {
+            this.plugin.settings.enabledCommands['chance-geohash'] = value;
+            await this.plugin.saveSettings();
+          }),
+      );
   }
 }
