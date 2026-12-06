@@ -462,6 +462,22 @@ export default class ChanceObsidianPlugin extends Plugin {
       },
     });
 
+    this.addCommand({
+      id: 'chance-hashtag',
+      name: 'chance.hashtag',
+      editorCheckCallback: (checking: boolean, editor: Editor) => {
+        if (!this.isCommandEnabled('chance-hashtag')) {
+          return false;
+        }
+
+        if (!checking) {
+          editor.replaceSelection(chance.hashtag());
+        }
+
+        return true;
+      },
+    });
+
     this.addSettingTab(new ChanceObsidianSettingTab(this.app, this));
   }
 
