@@ -587,5 +587,16 @@ export class ChanceObsidianSettingTab extends PluginSettingTab {
       );
 
     new Setting(containerEl).setName('time').setHeading();
+
+    new Setting(containerEl)
+      .setName('chance.ampm')
+      .addToggle((toggle) =>
+        toggle
+          .setValue(this.plugin.isCommandEnabled('chance-ampm'))
+          .onChange(async (value) => {
+            this.plugin.settings.enabledCommands['chance-ampm'] = value;
+            await this.plugin.saveSettings();
+          }),
+      );
   }
 }

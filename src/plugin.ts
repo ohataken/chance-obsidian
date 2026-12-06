@@ -814,6 +814,22 @@ export default class ChanceObsidianPlugin extends Plugin {
       },
     });
 
+    this.addCommand({
+      id: 'chance-ampm',
+      name: 'chance.ampm',
+      editorCheckCallback: (checking: boolean, editor: Editor) => {
+        if (!this.isCommandEnabled('chance-ampm')) {
+          return false;
+        }
+
+        if (!checking) {
+          editor.replaceSelection(chance.ampm());
+        }
+
+        return true;
+      },
+    });
+
     this.addSettingTab(new ChanceObsidianSettingTab(this.app, this));
   }
 
