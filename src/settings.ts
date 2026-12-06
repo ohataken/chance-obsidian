@@ -699,5 +699,16 @@ export class ChanceObsidianSettingTab extends PluginSettingTab {
       );
 
     new Setting(containerEl).setName('finance').setHeading();
+
+    new Setting(containerEl)
+      .setName('chance.cc')
+      .addToggle((toggle) =>
+        toggle
+          .setValue(this.plugin.isCommandEnabled('chance-cc'))
+          .onChange(async (value) => {
+            this.plugin.settings.enabledCommands['chance-cc'] = value;
+            await this.plugin.saveSettings();
+          }),
+      );
   }
 }
