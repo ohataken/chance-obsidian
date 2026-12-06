@@ -574,5 +574,16 @@ export class ChanceObsidianSettingTab extends PluginSettingTab {
             await this.plugin.saveSettings();
           }),
       );
+
+    new Setting(containerEl)
+      .setName('chance.zip')
+      .addToggle((toggle) =>
+        toggle
+          .setValue(this.plugin.isCommandEnabled('chance-zip'))
+          .onChange(async (value) => {
+            this.plugin.settings.enabledCommands['chance-zip'] = value;
+            await this.plugin.saveSettings();
+          }),
+      );
   }
 }
