@@ -765,5 +765,16 @@ export class ChanceObsidianSettingTab extends PluginSettingTab {
             await this.plugin.saveSettings();
           }),
       );
+
+    new Setting(containerEl)
+      .setName('chance.exp_month')
+      .addToggle((toggle) =>
+        toggle
+          .setValue(this.plugin.isCommandEnabled('chance-exp-month'))
+          .onChange(async (value) => {
+            this.plugin.settings.enabledCommands['chance-exp-month'] = value;
+            await this.plugin.saveSettings();
+          }),
+      );
   }
 }
