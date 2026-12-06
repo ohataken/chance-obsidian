@@ -21,5 +21,7 @@ export class ChanceObsidianSettingTab extends PluginSettingTab {
     const { containerEl } = this;
 
     containerEl.empty();
+
+    new Setting(containerEl).setName('basics').setHeading();
   }
 }
