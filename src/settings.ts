@@ -431,5 +431,16 @@ export class ChanceObsidianSettingTab extends PluginSettingTab {
       );
 
     new Setting(containerEl).setName('location').setHeading();
+
+    new Setting(containerEl)
+      .setName('chance.address')
+      .addToggle((toggle) =>
+        toggle
+          .setValue(this.plugin.isCommandEnabled('chance-address'))
+          .onChange(async (value) => {
+            this.plugin.settings.enabledCommands['chance-address'] = value;
+            await this.plugin.saveSettings();
+          }),
+      );
   }
 }
