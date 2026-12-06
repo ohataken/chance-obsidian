@@ -1,0 +1,11 @@
+{
+  "id": "chance-obsidian",
+  "name": "Chance",
+  "version": "1.0.0",
+  "minAppVersion": "1.0.0",
+  "description": "A set of editor commands for the Chance.js API.",
+  "author": "ohataken",
+  "authorUrl": "https://github.com/ohataken",
+  "fundingUrl": "https://github.com/ohataken/chance-obsidian",
+  "isDesktopOnly": false
+}
