@@ -1166,6 +1166,22 @@ export default class ChanceObsidianPlugin extends Plugin {
       },
     });
 
+    this.addCommand({
+      id: 'chance-radio',
+      name: 'chance.radio',
+      editorCheckCallback: (checking: boolean, editor: Editor) => {
+        if (!this.isCommandEnabled('chance-radio')) {
+          return false;
+        }
+
+        if (!checking) {
+          editor.replaceSelection(chance.radio());
+        }
+
+        return true;
+      },
+    });
+
     this.addSettingTab(new ChanceObsidianSettingTab(this.app, this));
   }
 
