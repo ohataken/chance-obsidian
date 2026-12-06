@@ -350,6 +350,22 @@ export default class ChanceObsidianPlugin extends Plugin {
       },
     });
 
+    this.addCommand({
+      id: 'chance-android-id',
+      name: 'chance.android_id',
+      editorCheckCallback: (checking: boolean, editor: Editor) => {
+        if (!this.isCommandEnabled('chance-android-id')) {
+          return false;
+        }
+
+        if (!checking) {
+          editor.replaceSelection(chance.android_id());
+        }
+
+        return true;
+      },
+    });
+
     this.addSettingTab(new ChanceObsidianSettingTab(this.app, this));
   }
 

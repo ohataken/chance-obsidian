@@ -262,5 +262,16 @@ export class ChanceObsidianSettingTab extends PluginSettingTab {
       );
 
     new Setting(containerEl).setName('mobile').setHeading();
+
+    new Setting(containerEl)
+      .setName('chance.android_id')
+      .addToggle((toggle) =>
+        toggle
+          .setValue(this.plugin.isCommandEnabled('chance-android-id'))
+          .onChange(async (value) => {
+            this.plugin.settings.enabledCommands['chance-android-id'] = value;
+            await this.plugin.saveSettings();
+          }),
+      );
   }
 }
