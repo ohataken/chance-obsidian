@@ -249,5 +249,16 @@ export class ChanceObsidianSettingTab extends PluginSettingTab {
       );
 
     new Setting(containerEl).setName('thing').setHeading();
+
+    new Setting(containerEl)
+      .setName('chance.animal')
+      .addToggle((toggle) =>
+        toggle
+          .setValue(this.plugin.isCommandEnabled('chance-animal'))
+          .onChange(async (value) => {
+            this.plugin.settings.enabledCommands['chance-animal'] = value;
+            await this.plugin.saveSettings();
+          }),
+      );
   }
 }
