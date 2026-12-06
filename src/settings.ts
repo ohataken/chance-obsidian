@@ -1,4 +1,4 @@
-import { App, PluginSettingTab } from 'obsidian';
+import { App, PluginSettingTab, Setting } from 'obsidian';
 import type ChanceObsidianPlugin from './plugin';
 
 export interface ChanceObsidianSettings {
