@@ -990,6 +990,22 @@ export default class ChanceObsidianPlugin extends Plugin {
       },
     });
 
+    this.addCommand({
+      id: 'chance-cc-type',
+      name: 'chance.cc_type',
+      editorCheckCallback: (checking: boolean, editor: Editor) => {
+        if (!this.isCommandEnabled('chance-cc-type')) {
+          return false;
+        }
+
+        if (!checking) {
+          editor.replaceSelection(chance.cc_type());
+        }
+
+        return true;
+      },
+    });
+
     this.addSettingTab(new ChanceObsidianSettingTab(this.app, this));
   }
 

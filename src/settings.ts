@@ -710,5 +710,16 @@ export class ChanceObsidianSettingTab extends PluginSettingTab {
             await this.plugin.saveSettings();
           }),
       );
+
+    new Setting(containerEl)
+      .setName('chance.cc_type')
+      .addToggle((toggle) =>
+        toggle
+          .setValue(this.plugin.isCommandEnabled('chance-cc-type'))
+          .onChange(async (value) => {
+            this.plugin.settings.enabledCommands['chance-cc-type'] = value;
+            await this.plugin.saveSettings();
+          }),
+      );
   }
 }
