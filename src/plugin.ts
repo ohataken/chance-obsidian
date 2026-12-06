@@ -1022,6 +1022,22 @@ export default class ChanceObsidianPlugin extends Plugin {
       },
     });
 
+    this.addCommand({
+      id: 'chance-dollar',
+      name: 'chance.dollar',
+      editorCheckCallback: (checking: boolean, editor: Editor) => {
+        if (!this.isCommandEnabled('chance-dollar')) {
+          return false;
+        }
+
+        if (!checking) {
+          editor.replaceSelection(chance.dollar());
+        }
+
+        return true;
+      },
+    });
+
     this.addSettingTab(new ChanceObsidianSettingTab(this.app, this));
   }
 
