@@ -844,5 +844,16 @@ export class ChanceObsidianSettingTab extends PluginSettingTab {
             await this.plugin.saveSettings();
           }),
       );
+
+    new Setting(containerEl)
+      .setName('chance.tv')
+      .addToggle((toggle) =>
+        toggle
+          .setValue(this.plugin.isCommandEnabled('chance-tv'))
+          .onChange(async (value) => {
+            this.plugin.settings.enabledCommands['chance-tv'] = value;
+            await this.plugin.saveSettings();
+          }),
+      );
   }
 }

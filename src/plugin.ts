@@ -1182,6 +1182,22 @@ export default class ChanceObsidianPlugin extends Plugin {
       },
     });
 
+    this.addCommand({
+      id: 'chance-tv',
+      name: 'chance.tv',
+      editorCheckCallback: (checking: boolean, editor: Editor) => {
+        if (!this.isCommandEnabled('chance-tv')) {
+          return false;
+        }
+
+        if (!checking) {
+          editor.replaceSelection(chance.tv());
+        }
+
+        return true;
+      },
+    });
+
     this.addSettingTab(new ChanceObsidianSettingTab(this.app, this));
   }
 
