@@ -23,5 +23,16 @@ export class ChanceObsidianSettingTab extends PluginSettingTab {
     containerEl.empty();
 
     new Setting(containerEl).setName('basics').setHeading();
+
+    new Setting(containerEl)
+      .setName('chance.bool')
+      .addToggle((toggle) =>
+        toggle
+          .setValue(this.plugin.isCommandEnabled('chance-bool'))
+          .onChange(async (value) => {
+            this.plugin.settings.enabledCommands['chance-bool'] = value;
+            await this.plugin.saveSettings();
+          }),
+      );
   }
 }

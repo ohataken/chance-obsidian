@@ -1,15 +1,34 @@
-import { Plugin } from 'obsidian';
+import Chance from 'chance';
+import { Editor, Plugin } from 'obsidian';
 import {
   DEFAULT_SETTINGS,
   ChanceObsidianSettings,
   ChanceObsidianSettingTab,
 } from './settings';
 
+const chance = new Chance();
+
 export default class ChanceObsidianPlugin extends Plugin {
   settings!: ChanceObsidianSettings;
 
   async onload() {
     await this.loadSettings();
+
+    this.addCommand({
+      id: 'chance-bool',
+      name: 'chance.bool',
+      editorCheckCallback: (checking: boolean, editor: Editor) => {
+        if (!this.isCommandEnabled('chance-bool')) {
+          return false;
+        }
+
+        if (!checking) {
+          editor.replaceSelection(String(chance.bool()));
+        }
+
+        return true;
+      },
+    });
 
     this.addSettingTab(new ChanceObsidianSettingTab(this.app, this));
   }
