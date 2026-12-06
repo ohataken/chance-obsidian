@@ -67,5 +67,16 @@ export class ChanceObsidianSettingTab extends PluginSettingTab {
             await this.plugin.saveSettings();
           }),
       );
+
+    new Setting(containerEl)
+      .setName('chance.letter')
+      .addToggle((toggle) =>
+        toggle
+          .setValue(this.plugin.isCommandEnabled('chance-letter'))
+          .onChange(async (value) => {
+            this.plugin.settings.enabledCommands['chance-letter'] = value;
+            await this.plugin.saveSettings();
+          }),
+      );
   }
 }
