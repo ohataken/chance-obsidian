@@ -1,0 +1,10 @@
+{
+  "name": "chance-obsidian-plugin",
+  "version": "1.0.0",
+  "description": "a set of Obsidian commands for the Chance.js API",
+  "type": "module",
+  "scripts": {},
+  "license": "MIT",
+  "devDependencies": {
+  }
+}
