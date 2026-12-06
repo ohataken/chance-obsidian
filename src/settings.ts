@@ -530,5 +530,16 @@ export class ChanceObsidianSettingTab extends PluginSettingTab {
             await this.plugin.saveSettings();
           }),
       );
+
+    new Setting(containerEl)
+      .setName('chance.phone')
+      .addToggle((toggle) =>
+        toggle
+          .setValue(this.plugin.isCommandEnabled('chance-phone'))
+          .onChange(async (value) => {
+            this.plugin.settings.enabledCommands['chance-phone'] = value;
+            await this.plugin.saveSettings();
+          }),
+      );
   }
 }
